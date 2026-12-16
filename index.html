@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#111111">
+<title>Christmas Gala Bingo</title>
+<style>
+:root{--bg:#101010;--panel:#191919;--gold:#d6b56d;--champagne:#f1e4c8;--muted:#b9ad96;--line:#5d4a2c}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(circle at top,#302718 0,#15130f 38%,#0d0d0d 100%);color:var(--champagne);font-family:Georgia,'Times New Roman',serif;min-height:100vh;padding:22px 13px 40px}
+main{max-width:760px;margin:auto}
+header{text-align:center;padding:16px 8px 20px}
+.kicker{letter-spacing:.28em;text-transform:uppercase;color:var(--gold);font:11px Arial,sans-serif}
+h1{font-size:clamp(30px,8vw,48px);font-weight:normal;letter-spacing:.04em;margin:10px 0 5px;color:#f4dfad}
+.subtitle{color:var(--muted);font-style:italic;font-size:15px}
+.panel{background:linear-gradient(145deg,#211e18,#151515);border:1px solid var(--line);border-radius:16px;padding:17px;box-shadow:0 12px 34px #0008}
+.intro{text-align:center;line-height:1.5;color:#d7c9aa}
+button{border:1px solid #b9954e;background:linear-gradient(135deg,#e4ca8d,#b68d45);color:#19140b;border-radius:999px;padding:12px 20px;font-weight:bold;font-size:14px;letter-spacing:.04em;cursor:pointer}
+button.secondary{background:transparent;color:var(--champagne);border-color:#77613b}
+.actions{display:flex;justify-content:center;gap:9px;flex-wrap:wrap;margin:14px 0}
+.hidden{display:none!important}
+.cardhead{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:0 0 12px}
+.cardhead strong{color:var(--gold);letter-spacing:.12em;font: bold 12px Arial,sans-serif}
+.cardhead span{font-size:12px;color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:5px}
+.cell{min-height:76px;border:1px solid #6e5935;border-radius:7px;background:#f0e5ce;color:#241d11;padding:6px 4px;display:flex;align-items:center;justify-content:center;text-align:center;font:600 clamp(9px,2.5vw,12px)/1.2 Arial,sans-serif;overflow-wrap:anywhere;word-break:normal;cursor:pointer;user-select:none}
+.cell.head{min-height:35px;background:#2a2419;color:#e4c982;font:bold 16px Georgia,serif;border-color:#9b7a3d;cursor:default}
+.cell.free{background:linear-gradient(135deg,#d7b56b,#f4e5bd);color:#21180b;font-weight:bold}
+.cell.marked{background:#b99a5b;color:#171108;box-shadow:inset 0 0 0 3px #705327}
+.note{text-align:center;color:var(--muted);font:12px/1.45 Arial,sans-serif;margin:13px 3px}
+.bingo{text-align:center;color:#f3d88f;font:bold 30px Georgia,serif;letter-spacing:.18em;margin:12px 0}
+.small{text-align:center;color:#b9ad96;font:12px/1.5 Arial,sans-serif}
+footer{text-align:center;color:#8d806a;font:11px Arial,sans-serif;margin-top:22px}
+@media(max-width:380px){body{padding:12px 8px}.panel{padding:11px}.cell{min-height:67px;padding:4px 2px;font-size:9px}.grid{gap:3px}}
+</style>
+</head>
+<body>
+<main>
+<header>
+<div class="kicker">An Evening of Celebration</div>
+<h1>Christmas Gala Bingo</h1>
+<div class="subtitle">A little sparkle, a little luck</div>
+</header>
+<section id="welcome" class="panel">
+<p class="intro">Welcome to the Christmas Gala! Tap below to receive your bingo card. Mark a square whenever you spot or hear the matching festive moment. Get five in a row—horizontal, vertical or diagonal—to call BINGO!</p>
+<div class="actions"><button id="deal">Deal my card</button></div>
+<p class="small">Your card and marked squares stay on this device.</p>
+</section>
+<section id="game" class="panel hidden">
+<div class="cardhead"><strong id="cardname">GALA BINGO</strong><span>Tap squares to mark them</span></div>
+<div id="grid" class="grid" aria-label="Bingo card"></div>
+<div id="bingo" class="bingo hidden">BINGO!</div>
+<p class="note">Five in a row wins: across, down or diagonal. The centre square is FREE.</p>
+<div class="actions"><button id="newcard" class="secondary">Get another card</button><button id="reset" class="secondary">Clear marks</button></div>
+<p class="small">This game checks your card on this device. It does not send winner updates to other guests.</p>
+</section>
+<footer>BLACK TIE • GOLDEN LIGHTS • HOLIDAY CHEER</footer>
+</main>
+<script>
+const phrases=[
+"Someone wears a Christmas jumper","A festive cocktail is spotted","Someone mentions Santa","A Christmas song plays","A guest wears something gold",
+"Someone takes a group selfie","A toast is made","Someone mentions the holidays","A guest arrives in sparkle","Someone says 'cheers'",
+"A Christmas tree is nearby","Someone talks about travel","A festive dessert appears","Someone compliments an outfit","A colleague tells a funny story",
+"Someone mentions snow","A guest wears red","Someone dances","A holiday movie is mentioned","Someone says 'Merry Christmas'",
+"A gift is mentioned","Someone sings along","A guest wears green","Someone takes a photo","Someone mentions New Year"
+];
+const cards=[["Someone compliments an outfit", "Someone takes a photo", "Someone sings along", "A Christmas song plays", "Someone says "Merry Christmas"", "A guest arrives in sparkle", "Someone wears a Christmas jumper", "Someone talks about travel", "A guest wears something gold", "Someone mentions the holidays", "A festive cocktail is spotted", "Someone mentions Santa", "A festive dessert appears", "Someone says "cheers"", "A Christmas tree is nearby", "Someone mentions snow", "A gift is mentioned", "Someone takes a group selfie", "A toast is made", "A holiday movie is mentioned", "A guest wears red", "A guest wears green", "Someone mentions New Year", "Someone dances", "A colleague tells a funny story"], ["A festive dessert appears", "A holiday movie is mentioned", "A festive cocktail is spotted", "A Christmas tree is nearby", "Someone dances", "Someone mentions snow", "A gift is mentioned", "Someone compliments an outfit", "A toast is made", "A guest arrives in sparkle", "A guest wears red", "Someone says "cheers"", "Someone sings along", "A guest wears green", "Someone mentions New Year", "Someone takes a photo", "Someone mentions Santa", "Someone talks about travel", "A Christmas song plays", "Someone takes a group selfie", "A colleague tells a funny story", "Someone says "Merry Christmas"", "Someone wears a Christmas jumper", "Someone mentions the holidays", "A guest wears something gold"], ["Someone mentions New Year", "Someone says "cheers"", "Someone talks about travel", "Someone wears a Christmas jumper", "A Christmas song plays", "Someone compliments an outfit", "Someone mentions Santa", "A toast is made", "A colleague tells a funny story", "A festive cocktail is spotted", "A guest wears something gold", "A festive dessert appears", "Someone sings along", "A guest wears green", "Someone says "Merry Christmas"", "A Christmas tree is nearby", "Someone takes a photo", "A guest wears red", "Someone dances", "Someone mentions snow", "A guest arrives in sparkle", "Someone mentions the holidays", "A gift is mentioned", "Someone takes a group selfie", "A holiday movie is mentioned"], ["A gift is mentioned", "Someone talks about travel", "Someone says "Merry Christmas"", "Someone mentions snow", "A Christmas tree is nearby", "Someone sings along", "Someone mentions New Year", "A toast is made", "A guest wears something gold", "A guest arrives in sparkle", "Someone mentions Santa", "A colleague tells a funny story", "Someone takes a photo", "A guest wears green", "A festive cocktail is spotted", "A holiday movie is mentioned", "Someone wears a Christmas jumper", "Someone says "cheers"", "Someone mentions the holidays", "A festive dessert appears", "Someone takes a group selfie", "A Christmas song plays", "Someone dances", "A guest wears red", "Someone compliments an outfit"]];
+let cardIndex=null, marks=new Set([12]);
+const welcome=document.getElementById('welcome'),game=document.getElementById('game'),grid=document.getElementById('grid'),bingo=document.getElementById('bingo');
+function deal(){cardIndex=Math.floor(Math.random()*cards.length);marks=new Set([12]);welcome.classList.add('hidden');game.classList.remove('hidden');render();}
+function render(){
+ document.getElementById('cardname').textContent='YOUR CARD • '+(cardIndex+1);
+ grid.innerHTML='';
+ ['B','I','N','G','O'].forEach(x=>{let d=document.createElement('div');d.className='cell head';d.textContent=x;grid.appendChild(d)});
+ cards[cardIndex].forEach((p,i)=>{let d=document.createElement('div');d.className='cell'+(i===12?' free':'')+(marks.has(i)?' marked':'');d.textContent=i===12?'FREE':p;d.setAttribute('role','button');d.setAttribute('aria-label',p+(marks.has(i)?', marked':''));d.onclick=()=>{if(i===12)return;marks.has(i)?marks.delete(i):marks.add(i);render()};grid.appendChild(d)});
+ bingo.classList.toggle('hidden',!hasBingo());
+}
+function hasBingo(){
+ const lines=[];for(let r=0;r<5;r++)lines.push(Array.from({length:5},(_,c)=>r*5+c));
+ for(let c=0;c<5;c++)lines.push(Array.from({length:5},(_,r)=>r*5+c));
+ lines.push([0,6,12,18,24],[4,8,12,16,20]);
+ return lines.some(line=>line.every(i=>marks.has(i)));
+}
+document.getElementById('deal').onclick=deal;
+document.getElementById('newcard').onclick=deal;
+document.getElementById('reset').onclick=()=>{marks=new Set([12]);render()};
+</script>
+</body></html>
