@@ -86,18 +86,38 @@ summary{cursor:pointer;color:var(--gold)}
 </main>
 <script>
 const phrases=[
-"Someone wears a Christmas jumper","A festive cocktail is spotted","Someone mentions Santa","A Christmas song plays","A guest wears something gold",
-"Someone takes a group selfie","A toast is made","Someone mentions the holidays","A guest arrives in sparkle","Someone says 'cheers'",
-"A Christmas tree is nearby","Someone talks about travel","A festive dessert appears","Someone compliments an outfit","A colleague tells a funny story",
-"Someone mentions snow","A guest wears red","Someone dances","A holiday movie is mentioned","Someone says 'Merry Christmas'",
-"A gift is mentioned","Someone sings along","A guest wears green","Someone takes a photo","Someone mentions New Year"
+  "D3 filler words",
+  "Leadership wins prize",
+  "Someone Cries",
+  "Found Drink Ticket",
+  "Spills a Drink",
+  "Tequila shots",
+  "KK sings",
+  "Nikki needs help with tape",
+  "HH Pills deployed",
+  "Festive Suit",
+  "BoD Group Photo",
+  "Klein talks about being sober",
+  "Overly Loud music from spicy tie band",
+  "Clingy non BoD",
+  "Big Dave mentions pretty ladies",
+  "Walsh roasts someone",
+  "Walsh swears",
+  "Joe side hug",
+  "Someone falls",
+  "Princess Kevin is late",
+  "Ellen Degeneres",
+  "Gala toll paid",
+  "CFN is CFN",
+  "Stolen bottle of wine"
 ];
 const api = "https://jkxmeujdkppwegqiblyn.supabase.co/rest/v1/bingo_suggestions";
 const apiKey = "sb_publishable_G_6n7-tWlhst1vu9J5WpbA_znal_4Vf";
 const deadline = Date.parse("2026-12-18T17:00:00-06:00");
 const $ = id => document.getElementById(id);
 const welcome=$('welcome'),game=$('game'),grid=$('grid'),bingo=$('bingo');
-const storageKey='christmas-gala-bingo-v2';
+const storageKey='christmas-gala-bingo-v3';
+const poolKey='christmas-gala-bingo-v2-pool';
 let card=null, marks=new Set([12]), suggestions=[], busy=false, dealing=false, refreshTask=null, connected=false;
 const normalize = p => p.trim().replace(/\s+/g,' ').toLowerCase();
 const pool = () => [...new Map([...suggestions,...phrases].map(p=>[normalize(p),p])).values()];
@@ -108,7 +128,7 @@ function load(key, fallback){
  try{return JSON.parse(localStorage.getItem(key)) ?? fallback}catch{return fallback}
 }
 function save(key,value){try{localStorage.setItem(key,JSON.stringify(value))}catch{}}
-const cached=load(storageKey+'-pool',[]);
+const cached=load(poolKey,[]);
 if(Array.isArray(cached))suggestions=cached.filter(p=>typeof p==='string');
 function showPool(){
  const items=pool();$('poolSummary').textContent='View all '+items.length+' bingo items';
@@ -136,7 +156,7 @@ function refresh(){
     if(page.length<100)break;
    }
    suggestions=rows.map(row=>row.phrase).filter(p=>typeof p==='string');
-   connected=true;save(storageKey+'-pool',suggestions);showPool();
+   connected=true;save(poolKey,suggestions);showPool();
    message('poolStatus','Shared collection connected · '+suggestions.length+' guest submission'+(suggestions.length===1?'':'s'));
    return true;
   }catch{
@@ -175,7 +195,7 @@ $('ideaForm').addEventListener('submit',async e=>{
   }
   await request('',{method:'POST',headers:{'Content-Type':'application/json',Prefer:'return=minimal'},body:JSON.stringify({phrase})});
   $('phrase').value='';
-  suggestions.push(phrase);save(storageKey+'-pool',suggestions);showPool();
+  suggestions.push(phrase);save(poolKey,suggestions);showPool();
   message('submissionStatus','Added! Your idea is now in the shared pool.');
   await refresh();
  }catch(error){
